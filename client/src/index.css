@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply text-gray-100 antialiased font-sans overflow-x-hidden;
+}
+
+/* Vampire: black → deep red */
+.app-bg {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0a0a0a 0%, #1a0a0a 25%, #2d0a0a 50%, #1f0a0a 75%, #0a0a0a 100%);
+  background-attachment: fixed;
+}
+
+.app-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(127, 29, 29, 0.2), transparent),
+              radial-gradient(ellipse 60% 40% at 100% 100%, rgba(153, 27, 27, 0.15), transparent);
+  pointer-events: none;
+}
+
+.card-glass {
+  background: rgba(23, 23, 23, 0.95);
+  backdrop-filter: blur(16px);
+  color: #e5e5e5;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(185, 28, 28, 0.15);
+}
+
+.input-focus {
+  @apply focus:outline-none focus:ring-2 focus:ring-red-600/60 focus:border-red-500;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #991b1b 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.5);
+}
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.6);
+  filter: brightness(1.1);
+}
+
+.btn-send {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.45);
+}
+.btn-send:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.header-title {
+  color: #fef2f2;
+  text-shadow: 0 2px 24px rgba(185, 28, 28, 0.4);
+}
+.header-sub {
+  color: rgba(254, 226, 226, 0.9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
